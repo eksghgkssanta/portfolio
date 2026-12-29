@@ -1,0 +1,40 @@
+/* 표지 */
+.cover{display:flex;flex-direction:column;min-height:min(100svh,900px);padding:28px var(--gap) 0;overflow:hidden}
+.cover .bar{color:var(--soft)}
+.cover h1{margin:clamp(48px,9vh,104px) 0 clamp(40px,7vh,72px);font-size:clamp(36px,6vw,88px)}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,18px);flex:1;min-height:300px;margin-inline:calc(var(--gap)*-.5)}
+.wall a{display:block;overflow:hidden;border-radius:10px 10px 0 0;transition:translate .25s}
+.wall a:nth-child(1),.wall a:nth-child(3){margin-top:0}
+.wall a:nth-child(2){margin-top:64px}.wall a:nth-child(4){margin-top:112px}
+.wall img{height:100%;object-fit:cover;object-position:0 0}
+.wall a:nth-child(3) img{height:130%;object-position:52% 50%;translate:0 -22%}
+.wall a:nth-child(4){box-shadow:0 0 0 1px var(--line)}
+.wall a:hover{translate:0 -10px}
+
+/* 이력 */
+.profile{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(40px,7vw,120px);padding:clamp(72px,10vw,150px) var(--gap);background:#fff}
+.who{display:grid;align-content:start;gap:20px}
+.who p{color:var(--soft)}
+.cv{display:grid;grid-template-columns:5.5em 1fr;gap:0 28px}
+.cv h3,.cv ul{padding:18px 0 30px;border-top:1px solid var(--line)}
+.cv li{display:grid;grid-template-columns:1fr auto;gap:0 20px}
+.cv li+li{margin-top:16px}
+.cv b{font-weight:500}
+.cv time{color:var(--soft);font-variant-numeric:tabular-nums}
+.cv span{grid-column:1;color:var(--soft);font-size:15px}
+
+/* 마지막 */
+footer{display:grid;gap:36px;padding:clamp(80px,12vw,180px) var(--gap)}
+footer p{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;font-size:20px}
+footer button{min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:22px;background:none;color:inherit;font:inherit;font-size:15px;cursor:pointer}
+footer button:hover{background:var(--ink);color:#fff}
+
+@media(max-width:760px){
+  .cover{min-height:0}
+  .wall{grid-template-columns:1fr 1fr;grid-auto-rows:210px;margin-inline:0;flex:none}
+  .wall a,.wall a:nth-child(n){margin:0;border-radius:8px}
+  .cover{padding-bottom:20px}
+  .profile{grid-template-columns:1fr}
+  .cv{grid-template-columns:1fr}
+  .cv h3{padding-bottom:4px}.cv ul{border:0;padding-top:0}
+}

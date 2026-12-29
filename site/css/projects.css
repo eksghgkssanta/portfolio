@@ -1,0 +1,35 @@
+/* 프로젝트 첫 장: 색 바탕 위의 실제 화면 */
+.open{display:grid;gap:clamp(36px,5vw,72px);padding:28px var(--gap) clamp(48px,7vw,100px);background:var(--tone)}
+.dark{color:#fff;padding-bottom:0}
+.win{border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -24px #0006}
+.open>.win{width:min(100%,1120px);margin-inline:auto}
+.bare{width:min(100%,1040px);margin-inline:auto}
+.cap{margin-top:-1.6em;text-align:center;font-size:14px}
+.duo{grid-template-columns:1.25fr 1fr}
+.duo .bar{grid-column:1/-1}
+.duo .win{width:100%}
+.duo .win+.win{align-self:end;translate:0 clamp(20px,4vw,64px)}
+
+/* 설명 */
+.info{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(28px,4vw,52px) clamp(40px,7vw,120px);padding:clamp(56px,8vw,120px) var(--gap)}
+.info dl div{display:grid;grid-template-columns:5.5em 1fr;gap:28px;padding:18px 0;border-top:1px solid var(--line)}
+.info dt{color:var(--soft)}
+.info dd{font-size:clamp(18px,1.6vw,21px);font-weight:500;line-height:1.45}
+.out{grid-column:2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px 48px;color:var(--soft)}
+.out strong{display:block;margin-bottom:8px;color:var(--ink);font-size:clamp(36px,4.6vw,64px);font-weight:600;line-height:1.1;letter-spacing:-.05em}
+.links{align-self:end;color:var(--ink)}
+.links a,.out a{color:var(--ink)}
+
+/* 그림 없는 작업 */
+.more{background:#fff}
+.more .info+.info{border-top:1px solid var(--line);margin-inline:var(--gap);padding-inline:0}
+.more h2{font-size:clamp(26px,2.8vw,38px)}
+.more .out strong{font-size:clamp(28px,3.2vw,44px)}
+
+@media(max-width:760px){
+  .info,.duo{grid-template-columns:1fr}
+  .out{grid-column:1}
+  .duo .win+.win{translate:none}
+  .info dl div{grid-template-columns:3.4em 1fr;gap:14px}
+  .bar{font-size:14px;gap:12px}
+}
